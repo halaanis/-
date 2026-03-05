@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تصحيح الامتحان</title>
+  <style>
+    body { font-family: Arial, sans-serif; direction: rtl; text-align: center; padding: 40px; }
+    .box { max-width: 800px; margin: 0 auto; padding: 24px; border: 1px solid #ddd; border-radius: 14px; }
+    .muted { color: #666; }
+    pre { text-align: right; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2 id="title">تصحيح الامتحان</h2>
+    <p class="muted" id="status"></p>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    // ✅ غيّر التاريخ والوقت هنا (صيغة: YYYY-MM-DDTHH:MM:SS)
+    // مثال: "2026-03-06T11:00:00"
+    const releaseTime = new Date("2026-03-11T14:05:00");
+
+    // ✅ مهم: اختر المنطقة الزمنية التي تريدها (مثال الجزائر)
+    // إذا حبيت يعتمد على توقيت الجزائر مهما كان هاتف الطالب:
+    // نستخدم مقارنة بتوقيت الجزائر عبر تحويل مبسط:
+    // الأفضل والأسهل: اكتب الوقت حسب توقيت بلدك وقل للطلاب أنه حسب توقيت الجزائر.
+    const now = new Date();
+
+    const statusEl = document.getElementById("status");
+    const contentEl = document.getElementById("content");
+
+    if (now >= releaseTime) {
+      statusEl.innerHTML = "✅ التصحيح متاح الآن.";
+      contentEl.innerHTML = `
+        <h3>الحل النموذجي</h3>
+        <pre>
+السؤال 1:
+- ...
+
+السؤال 2:
+- ...
+
+السؤال 3:
+- ...
+        </pre>
+      `;
+    } else {
+      statusEl.innerHTML = "⏳ التصحيح غير متاح الآن. سيتم نشره تلقائياً بعد انتهاء الامتحان.";
+      contentEl.innerHTML = `
+        <p>الرجاء العودة لاحقاً.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
